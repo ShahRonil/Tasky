@@ -1,0 +1,17 @@
+apiVersion: deploy.cloud.google.com/v1
+kind: DeliveryPipeline
+metadata:
+  name: tasky-pipeline
+description: Tasky API delivery pipeline to Cloud Run
+serialPipeline:
+  stages:
+    - targetId: tasky-prod
+      profiles: []
+---
+apiVersion: deploy.cloud.google.com/v1
+kind: Target
+metadata:
+  name: tasky-prod
+description: Tasky production Cloud Run target
+run:
+  location: projects/PROJECT_ID/locations/REGION
